@@ -270,4 +270,53 @@ window.resize(w_delta=50, h_delta=50)
 window.display()
 
 print(window)
+print()
+
+
+# Задача №4
+class ArrayUtils:
+
+    @staticmethod
+    def sum_elements(arr: list[int]) -> int:
+        return sum(arr)
+
+    @staticmethod
+    def prod_elements(arr: list[int]) -> int:
+        prod = 1
+        for element in arr:
+            prod *= element
+
+        return prod
+
+    @staticmethod
+    def reverse_elements(arr: list[int]) -> list[int]:
+        return list(reversed(arr))
+
+    @staticmethod
+    def max_element(arr: list[int]) -> int:
+        arr = list(arr)
+        if not arr:
+            raise ValueError("массив пуст")
+
+        return max(arr)
+
+    @staticmethod
+    def min_element(arr: list[int]) -> int:
+        arr = list(arr)
+        if not arr:
+            raise ValueError("массив пуст")
+
+        return min(arr)
+
+array = [2, 4, -7, 3, 6, -1, 9]
+
+print(ArrayUtils.sum_elements(array))
+print(ArrayUtils.prod_elements(array))
+print(ArrayUtils.reverse_elements(array))
+print(ArrayUtils.max_element(array))
+print(ArrayUtils.min_element(array))
+
+print()
+
+
 

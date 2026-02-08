@@ -1,4 +1,7 @@
 # Задача №1
+import math
+
+
 class Patient:
 
     surname: str
@@ -319,4 +322,106 @@ print(ArrayUtils.min_element(array))
 print()
 
 
+# Задача №5
+class Vector:
+
+    x: float
+    y: float
+    z: float
+
+    def __init__(self, x: float, y: float, z: float) -> None:
+        self.x = x
+        self.y = y
+        self.z = z
+
+
+    def __add__(self, other: "Vector") -> "Vector":
+
+        if not type(other) is Vector:
+
+            raise ValueError("Операнд должен быть Vector")
+
+        return Vector(self.x + other.x, self.y + other.y, self.z + other.z)
+
+
+    def __sub__(self, other: "Vector") -> "Vector":
+
+        if not type(other) is Vector:
+
+            raise ValueError("Операнд должен быть Vector")
+
+        return Vector(self.x - other.x, self.y - other.y, self.z - other.z)
+
+
+    def __mul__(self, other): # Не нашел как описать переменную other и результат двумя типами данных: Vector и float
+        # Скалярное произведение
+        if type(other) is Vector:
+
+            return Vector(self.x * other.x, self.y * other.y, self.z * other.z)
+        # Умножение на число
+        elif type(other) is float or type(other) is int:
+
+            return Vector(self.x * other, self.y * other, self.z * other)
+
+        raise TypeError("Операнд должен быть Vector или число")
+
+
+    def __rmul__(self, other) -> "Vector":
+        # Умножение числа на вектор
+        if type(other) is float or type(other) is int:
+
+            return Vector(self.x * other, self.y * other, self.z * other)
+
+        raise TypeError("Левый операнд должен быть число")
+
+
+    def cross_prod(self, other: "Vector") -> "Vector":
+
+        if not type(other) is Vector:
+
+            raise TypeError("Операнд должен быть Vector")
+        # Векторное произведение
+        new_x = self.y * other.z - self.z * other.y
+        new_y = self.z * other.x - self.x * other.z
+        new_z = self.x * other.y - self.y * other.x
+
+        return Vector(new_x, new_y, new_z)
+
+
+    def norm(self) -> float:
+        # Евклидова норма (длина) вектора
+        return math.sqrt(self.x * self.x + self.y * self.y + self.z * self.z)
+
+
+    def __str__(self) -> str:
+
+        return f"({self.x}, {self.y}, {self.z})"
+
+
+vector1 = Vector(1, 2, 3)
+vector2 = Vector(4, 5, 6)
+
+print(f"Вектор №1: {vector1}")
+print(f"Вектор №2: {vector2}")
+
+print(f"Вектор №1 + Вектор №2: {vector1 + vector2}")
+print(f"Вектор №1 - Вектор №2: {vector1 - vector2}")
+print(f"Вектор №2 - Вектор №1: {vector2 - vector1}")
+
+print(f"Умножение Вектора №1 на число: {vector1 * 5}")
+print(f"Умножение числа на Вектор №2: {-4 * vector2}")
+
+print(f"Скалярное произведение Вектора №1 и Вектора №2: {vector1 * vector2}")
+print(f"Векторное произведение Вектора №1 и Вектора №2: {vector1.cross_prod(vector2)}")
+print(f"Векторное произведение Вектора №2 и Вектора №1: {vector2.cross_prod(vector1)}")
+
+print(f"Норма (длина) Вектора №1: {vector1.norm()}")
+print(f"Норма (длина) Вектора №2: {vector2.norm()}")
+
+vector3 = vector1.cross_prod(vector2)
+vector4 = vector2.cross_prod(vector1)
+print(f"Норма (длина) Вектора №3, полученного в результате векторного произведения Вектора №1 и Вектора №2: {vector3.norm()}")
+print(f"Норма (длина) Вектора №4, полученного в результате векторного произведения Вектора №2 и Вектора №1: {vector4.norm()}")
+
+print()
 
